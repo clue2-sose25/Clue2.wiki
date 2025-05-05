@@ -6,7 +6,7 @@ This page evaluates several well‑known, research‑used, Helm‑deployable clo
 
 ## 1. Online Boutique  
 **Overview:** A polyglot e‑commerce microservices demo by GoogleCloudPlatform, with 11 services (frontend, cart, catalog, checkout, payment, shipping, recommendation, etc.) implemented in Go, C#, Java, Python, and Node.js. [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo)【1】  
-**Research Usage:** Widely used in autoscaling and cloud‑native performance studies, e.g. as an 11‑service benchmark in [Marie-Magdelaine et al. 2020](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9322147)【2】[Han, Yongqi, et al. 2023](https://www.sciencedirect.com/science/article/abs/pii/S0164121223001309)【3】.  
+**Research Usage:** Widely used in autoscaling and cloud‑native performance studies, e.g. as in [Marie-Magdelaine et al. 2020](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9322147)【2】[Han, Yongqi, et al. 2023](https://www.sciencedirect.com/science/article/abs/pii/S0164121223001309)【3】.  
 **Helm Support:** Official Helm chart under `deploy/kubernetes/helm`; Kubernetes manifests in repo enable single‑command installation.【1】  
 **Suitability for CLUE:**  
 - Kubernetes‑native, containerized  
@@ -78,10 +78,11 @@ Though it lacks a monolithic variant, its balance of community adoption, extensi
 
 1. **GoogleCloudPlatform/microservices-demo** (Online Boutique). GitHub. https://github.com/GoogleCloudPlatform/microservices-demo  
 2. G. Alshahrani et al., “Thermal-Aware Cloud Application Autoscaling using Deep Reinforcement Learning,” *ACM SIGAPP Symposium on Applied Computing*, 2022.  
+3. N. Marie-Magdelaine and T. Ahmed, "Proactive Autoscaling for Cloud-Native Applications using Machine Learning," GLOBECOM 2020 - 2020 IEEE Global Communications Conference, Taipei, Taiwan, 2020, pp. 1-7, doi: 10.1109/GLOBECOM42002.2020.9322147.
 3. **Weaveworks/microservices-demo** (Sock Shop). GitHub. https://github.com/microservices-demo/microservices-demo  
 4. D. Dragoni et al., “Microservice benchmarks: A survey,” *Journal of Systems Architecture*, vol. 110, 2020.  
 5. H. Wang et al., “TrainTicket: A Microservice Benchmark from ICSE 2018,” *ICSE*, 2018.  
-6. **TrainTicket** GitHub. https://github.com/FudanSELab/TrainTicket  
-7. **Microsoft eShopOnContainers**. GitHub. https://github.com/dotnet-architecture/eShopOnContainers  
+6. **TrainTicket** GitHub. https://github.com/FudanSELab/train-ticket  
+7. **Microsoft eShopOnContainers**. GitHub. https://github.com/dotnet/eShop
 8. A. Smith et al., “Evaluating .NET Microservices with eShopOnContainers,” *Journal of Cloud Computing*, 2021.  
-9. **DeathStarBench** (Cornell). GitHub. https://github.com/donnie4w/deathstarbench  
+9. **DeathStarBench** (Cornell). GitHub. https://github.com/delimitrou/DeathStarBench
