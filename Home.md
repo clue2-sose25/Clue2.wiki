@@ -28,7 +28,7 @@ Originally introduced in “A Comprehensive Experimentation Framework for Energy
 - **[SUT Candidates](SUT‑Candidates)** 
   Evaluation report of TeaStore, Online Boutique, Sock Shop, and others—and our recommended “second SUT” for CLUE2 based on research usage and Helm support.
 
-- **[Metrics & Reports](CLUE Metrics)**  
+- **[Metrics & Reports](<CLUE Metrics>)**  
   Definitions of WR, RO, RU, RE, AC, TC, FR, Rqs, Lat—and examples of generated charts and CSVs.
 
 - **[Extending CLUE2](Extending‑CLUE2)**  
