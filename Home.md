@@ -19,25 +19,23 @@ Originally introduced in “A Comprehensive Experimentation Framework for Energy
 
 ## 🗂️ Wiki Navigation
 
-- **[Getting Started](Getting-Started)**  
+- **Getting Started**  
   Quickstart guide: prerequisites, installation, and running your first experiment.
 
-- **[Architecture & Components](Architecture‑Components)**  
+- **Architecture & Components**  
   In‑depth look at CLUE2’s Runner, Observer, and Exporter modules.
 
-- **[SUT Candidates](SUT‑Candidates)** 
-  Evaluation report of TeaStore, Online Boutique, Sock Shop, and others—and our recommended “second SUT” for CLUE2 based on research usage and Helm support.
+- **[SUT Candidates](https://github.com/clue2-sose25/Clue2/wiki/SUT%E2%80%90Candidates)** - Evaluation report of TeaStore, Online Boutique, Sock Shop, and others—and our recommended “second SUT” for CLUE2 based on research usage and Helm support.
 
-- **[Metrics & Reports](<CLUE Metrics>)**  
-  Definitions of WR, RO, RU, RE, AC, TC, FR, Rqs, Lat—and examples of generated charts and CSVs.
+- **[Metrics & Reports](https://github.com/clue2-sose25/Clue2/wiki/CLUE-Metrics)** - Definitions of WR, RO, RU, RE, AC, TC, FR, Rqs, Lat—and examples of generated charts and CSVs.
 
-- **[Extending CLUE2](Extending‑CLUE2)**  
+- **Extending CLUE2**  
   How to add new collectors, support alternative energy meters, or integrate with Terraform/CloudFormation.
 
-- **[Contributing](Contributing)**  
+- **Contributing**  
   Guidelines for bug reports, feature requests, and submitting pull requests.
 
-- **[FAQ](FAQ)**  
+- **FAQ**  
   Frequently asked questions and troubleshooting tips.
 
 ---
