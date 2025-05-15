@@ -27,7 +27,10 @@ Originally introduced in “A Comprehensive Experimentation Framework for Energy
 
 - **[SUT Candidates](https://github.com/clue2-sose25/Clue2/wiki/SUT%E2%80%90Candidates)** - Evaluation report of TeaStore, Online Boutique, Sock Shop, and others—and our recommended “second SUT” for CLUE2 based on research usage and Helm support.
 
-- **[Metrics & Reports](https://github.com/clue2-sose25/Clue2/wiki/CLUE-Metrics)** - Definitions of WR, RO, RU, RE, AC, TC, FR, Rqs, Lat—and examples of generated charts and CSVs.
+- **[Metrics & Reports](https://github.com/clue2-sose25/Clue2/wiki/CLUE-Metrics)** - Definitions of metrics that were already in use under CLUE.
+
+- **[Extended Metrics & Reports](https://github.com/clue2-sose25/Clue2/wiki/Additional%E2%80%90Metrics)**
+Description of additional sustainability and performance metrics, along with research-informed indicators.
 
 - **Extending CLUE2**  
   How to add new collectors, support alternative energy meters, or integrate with Terraform/CloudFormation.
@@ -52,4 +55,4 @@ Originally introduced in “A Comprehensive Experimentation Framework for Energy
 
 ---
 
-*Last updated: May 5, 2025*  
+*Last updated: May 15, 2025*  
