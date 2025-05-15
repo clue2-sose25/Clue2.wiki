@@ -29,7 +29,7 @@ Originally introduced in “A Comprehensive Experimentation Framework for Energy
 
 - **[Metrics & Reports](https://github.com/clue2-sose25/Clue2/wiki/CLUE-Metrics)** - Definitions of metrics that were already in use under CLUE.
 
-- **[Extended Metrics & Reports](https://github.com/clue2-sose25/Clue2/wiki/Additional%E2%80%90Metrics)**
+- **[Extended Metrics & Reports](https://github.com/clue2-sose25/Clue2/wiki/Additional-Metrics)**
 Description of additional sustainability and performance metrics, along with research-informed indicators.
 
 - **Extending CLUE2**  
