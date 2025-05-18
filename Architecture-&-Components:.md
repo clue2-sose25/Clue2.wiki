@@ -1,3 +1,16 @@
+# Workflow 
+![explain](https://github.com/user-attachments/assets/9375bfa1-dde6-46ba-8101-b2657675e273)
+Description
+Experiment Runner: Initiates and orchestrates the entire execution process.
+
+Helm Deploy: Deploys the System Under Test (SUT) onto the Kubernetes cluster.
+
+Tracker & Workload: Captures energy and performance data during actual workload execution.
+
+Prometheus/Kepler: Collects system metrics such as energy usage and resource utilization.
+
+Analysis: The resulting CSV data is analyzed using Jupyter or similar tools.
+
 # deploy(experiment: Experiment) – the orchestrator
 This is the only public function; the CLI (run.py) calls it once per experiment.
 
