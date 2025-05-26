@@ -69,7 +69,7 @@ on:
     branches: [main]
   workflow_dispatch:
 
-env:
+env: # env for the clue ; the env for the exp. could be given too
   REGISTRY: host.docker.internal:6789
   IMAGE_NAME: clue/simple_deployer
   CHART_REF: oci://host.docker.internal:6789/charts/clue
