@@ -60,43 +60,55 @@
 
 ## 5  Pipeline blueprint (GitHub Actions)
 
-yaml
-name: CLUE end‑to‑end
+> .github/workflows/deploy-clue.yaml adding in github 
+```yaml
+name: Deploy CLUE via Helm (CI test)
 
-on: [push]
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 env:
-  REG: host.docker.internal:6789
+  REGISTRY: host.docker.internal:6789
+  IMAGE_NAME: clue/simple_deployer
+  CHART_REF: oci://host.docker.internal:6789/charts/clue
 
 jobs:
-  build-test:
+  deploy-clue:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Build Docker image
-        run: docker build -t $REG/clue:${{ github.sha }} .
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
 
-      - name: Push image
+      - name: Log in to container registry
+        run: echo "${{ secrets.REGISTRY_PASSWORD }}" | docker login $REGISTRY -u ${{ secrets.REGISTRY_USERNAME }} --password-stdin
+
+      - name: Build and push deployer image
         run: |
-          echo "${{ secrets.REGISTRY_PW }}" | \
-          docker login $REG -u ${{ secrets.REGISTRY_USER }} --password-stdin
-          docker push $REG/clue:${{ github.sha }}
+          docker build -t $REGISTRY/$IMAGE_NAME:${{ github.sha }} ./simple_deployer
+          docker push $REGISTRY/$IMAGE_NAME:${{ github.sha }}
 
-      - name: Package & push Helm chart
-        run: |
-          helm registry login $REG -u dummy -p dummy
-          helm package helm/clue
-          helm push clue-*.tgz oci://$REG/charts
+      - name: Set up Helm
+        uses: azure/setup-helm@v3
 
-      - name: Deploy with Helm
+      - name: Log in to Helm registry
+        run: helm registry login $REGISTRY -u dummy -p dummy
+
+      - name: Deploy CLUE via Helm
         run: |
-          helm upgrade --install clue oci://$REG/charts/clue:0.1.0 \
-            --namespace clue-run --create-namespace \
+          helm upgrade --install clue $CHART_REF \
+            --namespace clue-ci-run \
+            --create-namespace \
             --wait --timeout 10m \
-            --set image.tag=${{ github.sha }}
+            --set deployer.image=$REGISTRY/$IMAGE_NAME:${{ github.sha }}
 
 
+```
 ---
 
 ## 6  RBAC & Security notes
@@ -128,9 +140,7 @@ jobs:
 
 ## 9  Roadmap (post‑mid‑term)
 
-1. **Phase 2** – CLUE Operator (CRD) for GitOps platforms (Argo CD).
-2. **Phase 3** – Kustomize overlays for multi‑tenant clusters.
-3. **Phase 4** – Progressive delivery & auto‑tuning via canary roll‑outs.
+1. **Phase 2** – CLUE Operator (CRD) for GitOps platforms (Argo CD).Kustomize overlays for multi‑tenant clusters.
 
 ---
 
