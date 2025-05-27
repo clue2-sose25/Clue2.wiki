@@ -55,24 +55,47 @@ Drawing on recent energy-efficiency and sustainability studies, consider these a
 
 ---
 
-### 4. Integration Recommendations
+### 4. Directions of Improvement: 
 
-1. **Immediate-win metrics (Easy):**  
-   - All cAdvisor-exported counters (throttling, memory failures, I/O stats).  
-   - kube-state-metrics fields (restarts, HPA replicas, resource requests).  
+### A. **Workload & QoS Package** 🎯  
+**Goal:** Capture user-facing performance and reliability  
+- **Includes:** Total requests, Throughput (Rqs), Latency p50/p90/p99, Failure Rate (FR), Container OOM & restart counts  
+- **New Additions:**  
+  - `container_memory_failures_total` (OOMs) → root-cause analysis of reliability  
+  - Tail-latency (p99, p999) → SLA compliance focus  
+- **CLUE2 Benefit:** Enables fine-grained SLA vs. energy trade-off studies; identify worst-case latency hotspots under energy-saving settings.
 
-2. **Moderate-effort metrics:**  
-   - Scheduler and Kubelet endpoints (scheduling latency, volume stats).  
-   - Node-exporter collectors for CPU freq, C-states, temperature.
+### B. **Resource Utilization & Overhead Package** ⚙️  
+**Goal:** Measure how efficiently containers and nodes use allocated resources  
+- **Includes:** RU, RO formulas, CPU throttling, CFS throttled seconds, working-set memory vs cache  
+- **New Additions:**  
+  - `container_cpu_cfs_throttled_seconds_total` → quantifies CPU contention and hidden waste  
+  - `container_memory_working_set_bytes` → isolates actual memory pressure  
+- **CLUE2 Benefit:** Pinpoints sub-optimal resource configurations; guides dynamic limit tuning to save energy without harming performance.
 
-3. **High-value, external metrics:**  
-   - CO₂ per request (via carbon intensity API).  
-   - PUE (via facility power feeds).
+### C. **Scaling & Orchestration Package** 📈  
+**Goal:** Assess cost of elasticity and scheduling  
+- **Includes:** RE (scaling waste), HPA desired vs current replicas, scheduler latency  
+- **New Additions:**  
+  - `kube_horizontalpodautoscaler_status_*_replicas` → HPA behavior profiling  
+  - `scheduler_pod_scheduling_duration_seconds_bucket` → orchestration delay overhead  
+- **CLUE2 Benefit:** Optimizes autoscaling policies & cluster scheduling to reduce idle-orchestration energy waste.
 
-4. **Derived efficiency scores:**  
-   - RPS/W, Idle Ratio, CPU-util/Watt — computed in notebook from existing series.  
-   - Tail-latency percentiles (p99, p999) in Locust or PromQL.
+### D. **Cluster & Platform Efficiency Package** 🖥️  
+**Goal:** Understand node-level and data-center overheads  
+- **Includes:** node CPU/Memory, Pod energy (Kepler), Host power (Scaphandre), Smart-plug power  
+- **New Additions:**  
+  - PUE (Total facility / IT power) → contextualizes computing energy in data-center efficiency  
+  - CO₂ emissions per request → environmental impact metric  
+- **CLUE2 Benefit:** Shifts focus beyond per-node energy to overall facility efficiency and carbon footprint.
 
----
+### E. **I/O & Network Efficiency Package** 🌐  
+**Goal:** Capture I/O-driven delays and energy usage  
+- **Includes:** Network / disk I/O bytes, container fs I/O time  
+- **New Additions:**  
+  - Packet drop counters → wasted retries and energy  
+  - Volume stats used bytes → storage efficiency  
+- **CLUE2 Benefit:** Identifies I/O bottlenecks; balances I/O throughput vs. energy cost for storage and networking.
 
-*Last updated: May 2025*  
+*Last updated: May 2025* 
+
