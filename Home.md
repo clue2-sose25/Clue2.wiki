@@ -29,8 +29,11 @@ Originally introduced in “A Comprehensive Experimentation Framework for Energy
 
 - **[Metrics & Reports](https://github.com/clue2-sose25/Clue2/wiki/CLUE-Metrics)** - Definitions of metrics that were already in use under CLUE.
 
-- **[Extended Metrics & Reports](https://github.com/clue2-sose25/Clue2/wiki/Additional-Metrics)**
-Description of additional sustainability and performance metrics, along with research-informed indicators.
+- **[Extended Metrics & Reports](https://github.com/clue2-sose25/Clue2/wiki/Additional-Metrics)** - Description of additional sustainability and performance metrics, along with research-informed indicators.
+
+- **[Data Analysis and Plot Generation](https://github.com/clue2-sose25/Clue2/wiki/Data-Analysis-and-Plot-Generation)** - Which metrics are calculated and how does the automated plot generation work.
+
+- **[Grafana Observability Stack](https://github.com/clue2-sose25/Clue2/wiki/Grafana-Observability-Stack)** - Introduction to Grafana and description of the metrics provided in the observability stack.
 
 - **Extending CLUE2**  
   How to add new collectors, support alternative energy meters, or integrate with Terraform/CloudFormation.
