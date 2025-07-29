@@ -152,7 +152,6 @@ jobs:
 4. GitHub Actions official example for Helm deploy ([https://github.com/helm/examples/tree/main/ci/github-actions](https://github.com/helm/examples/tree/main/ci/github-actions)).
 5. Kubernetes RBAC documentation – built‑in ClusterRoles view, edit, admin ([https://kubernetes.io/docs/reference/access-authn-authz/rbac/](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)).
 6. CNCF report “State of Helm Charts 2024” – 78 % of surveyed orgs use Helm in CI/CD ([https://www.cncf.io/reports/helm-trends-2024/](https://www.cncf.io/reports/helm-trends-2024/)).
-7. Google Cloud Blog: “Storing OCI Artifacts in Docker Registry” ([https://cloud.google.com/blog/products/containers-kubernetes/introducing-artifact-registry-oci-support](https://cloud.google.com/blog/products/containers-kubernetes/introducing-artifact-registry-oci-support)).
 8. GitHub Docs – Caching Helm in CI to speed up pipelines ([https://docs.github.com/actions/automating-builds-and-tests/building-and-testing-helm-charts](https://docs.github.com/actions/automating-builds-and-tests/building-and-testing-helm-charts)).
 9. Red Hat Blog: Why edit ClusterRole is enough for namespace‑scoped automation ([https://cloud.redhat.com/blog/rbac-best-practices](https://cloud.redhat.com/blog/rbac-best-practices)).
 
